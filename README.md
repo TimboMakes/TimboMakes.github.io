@@ -45,3 +45,10 @@ npm run build
 - **Featured builds (4 cards, no duplicates):** CoreSync Logistics (B2B warehouse portal demo replacing Sheets, AppSheet, and Softr), Dragon Trap V3 (3D puzzle-action game heading toward Steam), Kaizen Garden V2 (3D Kyoto Zen courtyard habit tracker), and Bethlehem Wing Tracker V2 (community wing guide PWA).
 - **Tools, packs, and workflows (3 cards):** R3F GLB Studio v1.2 (custom 3D inspector and workflow plugin), Low-Poly Forest Pack V3 (6 Draco-compressed Blender props, 391 KB down to 154 KB), and the MagicaVoxel to Blender to R3F Pipeline (6,882 voxels to a 27.4 KB watertight Draco `.glb`).
 - **Early experiments archive (collapsed):** Earlier V1 and V2 prototypes including Dragon Trap V1/V2, Kaizen Garden V1, Bethlehem Wing Tracker V1, Simple Donut 3D, Low-Poly Props Pack V1, and the Kaizen Garden media kit gallery.
+
+## Credits
+
+Agent workflow skills and references used across these projects:
+
+- **Matt Pocock** ([mattpocock/skills](https://github.com/mattpocock/skills), MIT): `tdd`, `code-review`, `diagnosing-bugs`, `writing-for-agents`, and `improve-codebase-architecture`, plus the [Dictionary of AI Coding](https://github.com/mattpocock/dictionary-of-ai-coding) reference.
+- **Lauren Tan (`@poteto`)** ([poteto/plugins](https://github.com/poteto/plugins), MIT): `unslop` prose-editing skill from `pstack`.
