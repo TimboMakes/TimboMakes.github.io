@@ -51,11 +51,10 @@ export function Hero({ email, mailto }: HeroProps) {
       </h1>
 
       <p className="hero-reveal text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mb-7">
-        My background spans graphic design, IST and business administration (Penn State World
-        Campus), e-commerce, and live media. I do not write code by hand. I direct AI-accelerated
-        workflows and 3D pipelines to turn rough ideas and messy no-code setups like AppSheet and
-        Google Sheets into working web apps, 3D games, and reusable kits other makers can pick up.
-        You get the product, UX, and visual direction shipped fast.
+        I build web apps, 3D games, and Maker Tools using AI-accelerated workflows and 3D
+        pipelines. My background is Graphic Design, IST and Business Administration, e-commerce,
+        and Live Media. I do not write code by hand. I direct the product, UX, visual feel, and
+        systems so rough ideas and messy no-code setups turn into working demos fast.
       </p>
 
       <div className="hero-reveal flex flex-wrap items-center gap-2.5 mb-8">

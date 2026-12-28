@@ -3,7 +3,7 @@
 Live site on GitHub Pages: https://timbomakes.github.io/  
 Contact: TimboMakes@proton.me
 
-I build web apps, 3D games, and maker tools using AI-accelerated workflows and 3D pipelines. I do not write code by hand. My background is graphic design, IST and business administration (Penn State World Campus), e-commerce, and live media, and I direct the product, UX, visual feel, and systems so ideas ship fast.
+I build web apps, 3D games, and Maker Tools using AI-accelerated workflows and 3D pipelines. My background is Graphic Design, IST and Business Administration, e-commerce, and Live Media. I do not write code by hand. I direct the product, UX, visual feel, and systems so rough ideas and messy no-code setups turn into working demos fast.
 
 ## What I do
 

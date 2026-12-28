@@ -16,6 +16,11 @@ describe('TimboMakes portfolio', () => {
     for (const pillar of WHAT_I_DO_PILLARS) {
       expect(screen.getByText(pillar.label)).toBeInTheDocument();
     }
+
+    expect(
+      screen.getByText(/Graphic Design, IST and Business Administration, e-commerce, and Live Media/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Penn State World Campus/i)).not.toBeInTheDocument();
   });
 
   it('renders 4 featured builds and 4 tools and packs with no duplicates', () => {
