@@ -53,3 +53,12 @@ details.archive-panel[open] .archive-chevron {
 .archive-chevron {
   transition: transform 0.18s ease;
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

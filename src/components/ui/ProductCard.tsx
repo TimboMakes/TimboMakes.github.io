@@ -5,6 +5,7 @@ interface ProductCardProps {
   earlyBird: boolean;
   featured?: boolean;
   sizes?: string;
+  onPreview?: (productId: string) => void;
 }
 
 const TIER_BADGE: Record<ProductItem['tier'], { label: string; className: string }> = {
@@ -31,17 +32,17 @@ export function ProductCard({
   earlyBird,
   featured = false,
   sizes = '(min-width: 768px) 50vw, 100vw',
+  onPreview,
 }: ProductCardProps) {
   const isFree = product.tier === 'lead-magnet';
   const badge = TIER_BADGE[product.tier];
 
   const cover = (
-    <a
-      href={product.checkoutUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={isFree ? `Get ${product.title} free on Polar` : `Buy ${product.title} on Polar`}
-      className="block rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950"
+    <button
+      type="button"
+      onClick={() => onPreview?.(product.id)}
+      aria-label={`Preview ${product.title} cover`}
+      className="block relative w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
     >
       <img
         src={`${product.coverBase}-1280.webp`}
@@ -54,7 +55,13 @@ export function ProductCard({
         alt={product.coverAlt}
         className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-105"
       />
-    </a>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/80 text-[10px] font-semibold text-slate-200 opacity-90 group-hover:opacity-100 group-hover:border-amber-400/60 group-hover:text-amber-200 transition-colors"
+      >
+        Preview
+      </span>
+    </button>
   );
 
   const priceBlock = isFree ? (

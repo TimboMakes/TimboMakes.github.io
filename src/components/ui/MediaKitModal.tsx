@@ -1,9 +1,13 @@
 import { useEffect } from 'react';
 import { MEDIA_KIT_ITEMS } from '../../data/portfolio';
+import type { MediaKitItem } from '../../types/portfolio';
 
 interface MediaKitModalProps {
   isOpen: boolean;
   activeIndex: number;
+  items?: MediaKitItem[];
+  actionLabel?: string;
+  closeLabel?: string;
   onClose: () => void;
   onChangeIndex: (index: number) => void;
 }
@@ -11,11 +15,14 @@ interface MediaKitModalProps {
 export function MediaKitModal({
   isOpen,
   activeIndex,
+  items = MEDIA_KIT_ITEMS,
+  actionLabel = 'Open Full PNG',
+  closeLabel = 'Close media kit viewer',
   onClose,
   onChangeIndex,
 }: MediaKitModalProps) {
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || items.length === 0) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -24,9 +31,9 @@ export function MediaKitModal({
       if (event.key === 'Escape') {
         onClose();
       } else if (event.key === 'ArrowLeft') {
-        onChangeIndex((activeIndex - 1 + MEDIA_KIT_ITEMS.length) % MEDIA_KIT_ITEMS.length);
+        onChangeIndex((activeIndex - 1 + items.length) % items.length);
       } else if (event.key === 'ArrowRight') {
-        onChangeIndex((activeIndex + 1) % MEDIA_KIT_ITEMS.length);
+        onChangeIndex((activeIndex + 1) % items.length);
       }
     };
 
@@ -35,12 +42,12 @@ export function MediaKitModal({
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, activeIndex, onClose, onChangeIndex]);
+  }, [isOpen, activeIndex, items.length, onClose, onChangeIndex]);
 
-  if (!isOpen) return null;
+  if (!isOpen || items.length === 0) return null;
 
-  const safeIndex = (activeIndex + MEDIA_KIT_ITEMS.length) % MEDIA_KIT_ITEMS.length;
-  const item = MEDIA_KIT_ITEMS[safeIndex];
+  const safeIndex = (activeIndex + items.length) % items.length;
+  const item = items[safeIndex];
 
   return (
     <div
@@ -64,7 +71,7 @@ export function MediaKitModal({
           </div>
           <button
             type="button"
-            aria-label="Close media kit viewer"
+            aria-label={closeLabel}
             onClick={onClose}
             className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm transition-colors cursor-pointer"
           >
@@ -84,19 +91,17 @@ export function MediaKitModal({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() =>
-                onChangeIndex((safeIndex - 1 + MEDIA_KIT_ITEMS.length) % MEDIA_KIT_ITEMS.length)
-              }
+              onClick={() => onChangeIndex((safeIndex - 1 + items.length) % items.length)}
               className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
             >
               Prev
             </button>
             <span className="text-xs font-mono text-slate-400 px-1">
-              {safeIndex + 1} / {MEDIA_KIT_ITEMS.length}
+              {safeIndex + 1} / {items.length}
             </span>
             <button
               type="button"
-              onClick={() => onChangeIndex((safeIndex + 1) % MEDIA_KIT_ITEMS.length)}
+              onClick={() => onChangeIndex((safeIndex + 1) % items.length)}
               className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
             >
               Next
@@ -108,7 +113,7 @@ export function MediaKitModal({
             rel="noopener noreferrer"
             className="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors"
           >
-            Open Full PNG
+            {actionLabel}
           </a>
         </div>
       </div>
