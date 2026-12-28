@@ -6,6 +6,8 @@ import { Navbar } from './components/ui/Navbar';
 import { Hero } from './components/ui/Hero';
 import { FilterBar } from './components/ui/FilterBar';
 import { ProjectCard } from './components/ui/ProjectCard';
+import { PublicCodeSection } from './components/ui/PublicCodeSection';
+import { CommercialSection } from './components/ui/CommercialSection';
 import { ArchiveSection } from './components/ui/ArchiveSection';
 import { MediaKitModal } from './components/ui/MediaKitModal';
 import { Footer } from './components/ui/Footer';
@@ -57,6 +59,10 @@ export function App() {
           </section>
         )}
 
+        <PublicCodeSection />
+
+        <CommercialSection />
+
         {visibleTools.length > 0 && (
           <section id="tools-and-packs" className="mb-16 scroll-mt-24">
             <div className="mb-6">
@@ -64,15 +70,15 @@ export function App() {
                 <span className="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950">
                   TOOLS
                 </span>
-                <h2 className="text-2xl font-bold text-white">Tools, packs &amp; workflows</h2>
+                <h2 className="text-2xl font-bold text-white">3D packs &amp; pipelines</h2>
               </div>
               <p className="text-slate-400 text-sm">
-                The 3D viewer plugin, compressed prop packs, and automated pipelines that power my
-                builds and upcoming starter kits.
+                Compressed prop packs and the headless Blender pipeline behind my builds, viewable
+                in the live 3D inspector.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {visibleTools.map((project) => (
                 <ProjectCard key={project.id} project={project} variant="tool" />
               ))}

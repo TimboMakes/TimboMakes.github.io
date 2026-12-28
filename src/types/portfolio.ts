@@ -59,3 +59,29 @@ export interface MediaKitItem {
   meta: string;
   src: string;
 }
+
+export type ProductTier = 'suite' | 'studio' | 'kit' | 'lead-magnet';
+
+export interface ProductItem {
+  id: string;
+  tier: ProductTier;
+  title: string;
+  tagline: string;
+  description: string;
+  bullets?: string[];
+  note?: string;
+  earlyBirdPrice: number;
+  regularPrice: number;
+  coverBase: string;
+  coverAlt: string;
+  checkoutUrl: string;
+  secondaryLink?: ProjectLink;
+}
+
+export interface PublicCodeSample {
+  id: string;
+  title: string;
+  summary: string;
+  liveUrl: string;
+  codeUrl: string;
+}

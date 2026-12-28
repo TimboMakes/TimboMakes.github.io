@@ -4,6 +4,7 @@
   MediaKitItem,
   PillarItem,
   ProjectItem,
+  PublicCodeSample,
 } from '../types/portfolio';
 
 export const GITHUB_PROFILE_URL = 'https://github.com/TimboMakes';
@@ -199,64 +200,49 @@ export const FEATURED_BUILDS: ProjectItem[] = [
   },
 ];
 
+export const PUBLIC_CODE_SAMPLES: PublicCodeSample[] = [
+  {
+    id: 'dragon-trap-v3',
+    title: 'Dragon Trap V3',
+    summary:
+      'Isometric 3D puzzle-action game at 60fps with BFS territory checks, Blender .glb models, and a 7-track Web Audio synthwave OST.',
+    liveUrl: 'https://timbomakes.github.io/dragon-trap-v3/',
+    codeUrl: 'https://github.com/TimboMakes/dragon-trap-v3',
+  },
+  {
+    id: 'kaizen-garden-v2',
+    title: 'Kaizen Garden V2',
+    summary:
+      '3D Kyoto Zen courtyard habit tracker with a 7-stage procedural Bonsai, GSAP camera moves, and Web Audio chimes.',
+    liveUrl: 'https://timbomakes.github.io/kaizen-garden-v2/',
+    codeUrl: 'https://github.com/TimboMakes/kaizen-garden-v2',
+  },
+  {
+    id: 'inventory-portal-demo',
+    title: 'CoreSync Logistics Inventory Portal',
+    summary:
+      'B2B warehouse portal demo with Admin/Client role switching, QR scanning, and lazy-loaded Excel and PDF exports (425 kB to 214 kB gzipped initial JS).',
+    liveUrl: 'https://timbomakes.github.io/inventory-portal-demo/',
+    codeUrl: 'https://github.com/TimboMakes/inventory-portal-demo',
+  },
+  {
+    id: 'bethlehem-wing-tracker-v2',
+    title: 'Bethlehem Wing Tracker V2',
+    summary:
+      'Community wing guide PWA backed by Supabase Postgres and Row-Level Security, with a dark-mode Leaflet map and weighted scoring.',
+    liveUrl: 'https://timbomakes.github.io/bethlehem-wing-tracker-v2/',
+    codeUrl: 'https://github.com/TimboMakes/bethlehem-wing-tracker-v2',
+  },
+  {
+    id: 'low-poly-props-pack',
+    title: 'Low-Poly Props Pack V1',
+    summary: 'Early Blender glTF prop viewer prototype.',
+    liveUrl: 'https://timbomakes.github.io/low-poly-props-pack/',
+    codeUrl: 'https://github.com/TimboMakes/low-poly-props-pack',
+  },
+];
+
 export const TOOLS_AND_PACKS: ProjectItem[] = [
-  {
-    id: 'workspace-studio',
-    monogram: 'WS',
-    monogramClassName:
-      'from-sky-500/25 to-blue-500/25 border-sky-400/40 text-sky-200',
-    title: 'Workspace Studio',
-    description:
-      'Local Antigravity MCP App plugin for organizing project folders with drag-and-drop Move Plans, running workspace hygiene audits, syncing Obsidian DevVault canvases, and editing reusable workflow cards without rebuilding.',
-    categories: ['tools'],
-    badges: [
-      {
-        label: 'MCP App Plugin',
-        className: 'bg-sky-500/15 text-sky-300 border-sky-500/30 font-semibold',
-      },
-    ],
-    imageSrc: './assets/media-kit/workspace-studio-preview.png',
-    imageAlt: 'Workspace Studio Antigravity MCP App plugin folder organizer preview',
-    imageClassName: 'object-top',
-    imageBadge: 'Local MCP App',
-    imageBadgeClassName: 'text-sky-200',
-    tags: [
-      { label: 'MCP App', className: 'text-sky-200' },
-      { label: 'Move Plans', className: 'text-emerald-200' },
-      { label: 'Obsidian Sync', className: 'text-slate-200' },
-    ],
-    primaryLink: {
-      label: 'View on GitHub',
-      href: 'https://github.com/TimboMakes/workspace-studio',
-      external: true,
-    },
-  },
-  {
-    id: 'r3f-glb-studio',
-    monogram: '3D',
-    monogramClassName:
-      'from-cyan-500/25 to-sky-500/25 border-cyan-400/40 text-cyan-200',
-    title: 'R3F GLB Studio (v1.2)',
-    description:
-      'Drag and drop a single .glb model or an entire folder to inspect triangle counts, materials, lighting pedestals, and HDR bloom, then save PNG snapshots. Ties directly into my creator workflow plugin and upcoming starter kit.',
-    categories: ['tools', '3dgame'],
-    badges: [
-      {
-        label: 'Plugin & Starter Kit',
-        className: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30 font-semibold',
-      },
-    ],
-    imageSrc: './assets/media-kit/r3f-glb-studio-preview.png',
-    imageAlt: 'R3F GLB Studio custom 3D and voxel asset inspector preview',
-    imageClassName: 'object-center',
-    imageBadge: 'v1.2 Live Inspector',
-    imageBadgeClassName: 'text-cyan-200',
-    primaryLink: {
-      label: 'Launch 3D Viewer',
-      href: './r3f-glb-studio/',
-      external: true,
-    },
-  },
   {
     id: 'low-poly-forest-v3',
     monogram: 'FP',
@@ -362,16 +348,6 @@ export const EARLY_EXPERIMENTS: ArchiveItem[] = [
         label: 'Code',
         href: 'https://github.com/TimboMakes/TimboMakes.github.io/blob/main/public/donut.html',
       },
-    ],
-  },
-  {
-    id: 'low-poly-props-v1',
-    title: 'Low-Poly Props Pack V1',
-    description:
-      'First batch of Blender low-poly props before moving to headless Draco compression.',
-    links: [
-      { label: 'Open Viewer', href: 'https://timbomakes.github.io/low-poly-props-pack/', primary: true },
-      { label: 'Code', href: 'https://github.com/TimboMakes/low-poly-props-pack' },
     ],
   },
 ];

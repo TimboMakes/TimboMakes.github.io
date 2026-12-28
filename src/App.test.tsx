@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 import { WHAT_I_DO_PILLARS } from './data/portfolio';
+import { ALL_PRODUCTS } from './data/products';
 
 describe('TimboMakes portfolio', () => {
   it('renders hero identity, role badge, and all 4 What I do pillars', () => {
@@ -23,13 +24,13 @@ describe('TimboMakes portfolio', () => {
     expect(screen.queryByText(/Penn State World Campus/i)).not.toBeInTheDocument();
   });
 
-  it('renders 4 featured builds and 4 tools and packs with no duplicates', () => {
+  it('renders 4 featured builds and 2 tools and packs with no duplicates', () => {
     const { container } = render(<App />);
 
     const featuredCards = container.querySelectorAll('#featured-builds .project-card');
     const toolCards = container.querySelectorAll('#tools-and-packs .project-card');
     expect(featuredCards).toHaveLength(4);
-    expect(toolCards).toHaveLength(4);
+    expect(toolCards).toHaveLength(2);
   });
 
   it('filters cards accurately via the filter bar', async () => {
@@ -42,14 +43,47 @@ describe('TimboMakes portfolio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Tools & Packs' }));
     expect(container.querySelectorAll('#featured-builds .project-card')).toHaveLength(0);
-    expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(4);
+    expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(2);
 
     await user.click(screen.getByRole('button', { name: '3D & Games' }));
     expect(container.querySelectorAll('#featured-builds .project-card')).toHaveLength(2);
-    expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(3);
+    expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(2);
 
     await user.click(screen.getByRole('button', { name: 'All' }));
-    expect(container.querySelectorAll('.project-card')).toHaveLength(8);
+    expect(container.querySelectorAll('.project-card')).toHaveLength(6);
+  });
+
+  it('keeps all 8 commercial product cards visible regardless of filter and links every Polar checkout', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+
+    expect(container.querySelectorAll('#commercial-tools .product-card')).toHaveLength(8);
+    await user.click(screen.getByRole('button', { name: 'Web Apps' }));
+    expect(container.querySelectorAll('#commercial-tools .product-card')).toHaveLength(8);
+
+    const polarLinks = Array.from(
+      container.querySelectorAll<HTMLAnchorElement>('a[href^="https://buy.polar.sh/"]')
+    ).map((a) => a.href);
+    const expectedUrls = new Set(ALL_PRODUCTS.map((p) => p.checkoutUrl));
+    expect(new Set(polarLinks)).toEqual(expectedUrls);
+    expect(expectedUrls.size).toBe(8);
+  });
+
+  it('lists all 5 public code sample repos in #public-code', () => {
+    const { container } = render(<App />);
+    const section = container.querySelector('#public-code');
+    expect(section).not.toBeNull();
+
+    const expectedRepos = [
+      'https://github.com/TimboMakes/dragon-trap-v3',
+      'https://github.com/TimboMakes/kaizen-garden-v2',
+      'https://github.com/TimboMakes/inventory-portal-demo',
+      'https://github.com/TimboMakes/bethlehem-wing-tracker-v2',
+      'https://github.com/TimboMakes/low-poly-props-pack',
+    ];
+    for (const url of expectedRepos) {
+      expect(section?.querySelector(`a[href="${url}"]`)).not.toBeNull();
+    }
   });
 
   it('hydrates obfuscated email links after mount', async () => {

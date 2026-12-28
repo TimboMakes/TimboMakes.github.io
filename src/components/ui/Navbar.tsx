@@ -28,10 +28,16 @@ export function Navbar({ mailto }: NavbarProps) {
             Featured
           </a>
           <a
-            href="#tools-and-packs"
+            href="#public-code"
             className="text-slate-300 hover:text-amber-300 transition-colors whitespace-nowrap"
           >
-            Tools &amp; Packs
+            Code
+          </a>
+          <a
+            href="#commercial-tools"
+            className="text-slate-300 hover:text-amber-300 transition-colors whitespace-nowrap"
+          >
+            Shop
           </a>
           <a
             href="#early-experiments"
