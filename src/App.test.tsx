@@ -96,6 +96,32 @@ describe('TimboMakes portfolio', () => {
     });
   });
 
+  it('opens the product cover lightbox on image click and closes it with Escape', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Preview Brand Kit Studio cover' }));
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    expect(dialog.querySelector('img')).toHaveAttribute(
+      'src',
+      './assets/products/brand-kit-studio-1280.webp'
+    );
+    expect(screen.getByRole('link', { name: 'Open Full Cover' })).toHaveAttribute(
+      'href',
+      './assets/products/brand-kit-studio-1280.webp'
+    );
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    expect(screen.getByRole('link', { name: 'Buy Brand Kit Studio on Polar' })).toHaveAttribute(
+      'href',
+      'https://buy.polar.sh/polar_cl_xxj7jJVEdllcb4QnsiCYJZPpFZuCXYRdHEX6X4fQpWd'
+    );
+  });
+
   it('opens the media kit modal and closes it with Escape', async () => {
     const user = userEvent.setup();
     render(<App />);

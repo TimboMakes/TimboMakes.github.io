@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { FEATURED_BUILDS, TOOLS_AND_PACKS } from './data/portfolio';
-import type { FilterCategory } from './types/portfolio';
+import { FEATURED_BUILDS, MEDIA_KIT_ITEMS, TOOLS_AND_PACKS } from './data/portfolio';
+import { ALL_PRODUCTS } from './data/products';
+import type { FilterCategory, MediaKitItem } from './types/portfolio';
 import { useObfuscatedEmail } from './hooks/useObfuscatedEmail';
 import { Navbar } from './components/ui/Navbar';
 import { Hero } from './components/ui/Hero';
@@ -12,11 +13,23 @@ import { ArchiveSection } from './components/ui/ArchiveSection';
 import { MediaKitModal } from './components/ui/MediaKitModal';
 import { Footer } from './components/ui/Footer';
 
+const PRODUCT_COVER_ITEMS: MediaKitItem[] = ALL_PRODUCTS.map((product) => ({
+  title: product.title,
+  meta: `${product.tagline} (1280x720 preview)`,
+  src: `${product.coverBase}-1280.webp`,
+}));
+
 export function App() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
-  const [mediaKitOpen, setMediaKitOpen] = useState(false);
-  const [mediaKitIndex, setMediaKitIndex] = useState(0);
+  const [lightboxMode, setLightboxMode] = useState<'media-kit' | 'products' | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const { email, mailto } = useObfuscatedEmail();
+
+  const handlePreviewProduct = (productId: string) => {
+    const index = ALL_PRODUCTS.findIndex((p) => p.id === productId);
+    setLightboxIndex(index >= 0 ? index : 0);
+    setLightboxMode('products');
+  };
 
   const matchesFilter = (categories: string[]) =>
     activeFilter === 'all' || categories.includes(activeFilter);
@@ -61,7 +74,7 @@ export function App() {
 
         <PublicCodeSection />
 
-        <CommercialSection />
+        <CommercialSection onPreviewProduct={handlePreviewProduct} />
 
         {visibleTools.length > 0 && (
           <section id="tools-and-packs" className="mb-16 scroll-mt-24">
@@ -88,8 +101,8 @@ export function App() {
 
         <ArchiveSection
           onOpenMediaKit={() => {
-            setMediaKitIndex(0);
-            setMediaKitOpen(true);
+            setLightboxIndex(0);
+            setLightboxMode('media-kit');
           }}
         />
       </main>
@@ -97,10 +110,13 @@ export function App() {
       <Footer email={email} mailto={mailto} />
 
       <MediaKitModal
-        isOpen={mediaKitOpen}
-        activeIndex={mediaKitIndex}
-        onClose={() => setMediaKitOpen(false)}
-        onChangeIndex={setMediaKitIndex}
+        isOpen={lightboxMode !== null}
+        activeIndex={lightboxIndex}
+        items={lightboxMode === 'products' ? PRODUCT_COVER_ITEMS : MEDIA_KIT_ITEMS}
+        actionLabel={lightboxMode === 'products' ? 'Open Full Cover' : 'Open Full PNG'}
+        closeLabel={lightboxMode === 'products' ? 'Close cover preview' : 'Close media kit viewer'}
+        onClose={() => setLightboxMode(null)}
+        onChangeIndex={setLightboxIndex}
       />
     </>
   );

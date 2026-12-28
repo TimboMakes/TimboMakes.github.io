@@ -7,7 +7,11 @@ import {
 } from '../../data/products';
 import { ProductCard } from './ProductCard';
 
-export function CommercialSection() {
+interface CommercialSectionProps {
+  onPreviewProduct: (productId: string) => void;
+}
+
+export function CommercialSection({ onPreviewProduct }: CommercialSectionProps) {
   const earlyBird = isEarlyBirdActive();
 
   return (
@@ -28,7 +32,7 @@ export function CommercialSection() {
         <p className="text-slate-400 text-sm max-w-3xl leading-relaxed">
           The studio apps and workflow I use on the builds above, sold on Polar. Everything runs
           locally with zero paid API calls, and buying on Polar adds a private GitHub repo invite
-          for v1.x updates.
+          for v1.x updates. Click any cover to preview it larger.
         </p>
         {earlyBird && (
           <p className="text-amber-300/95 text-xs font-medium mt-2">
@@ -43,6 +47,7 @@ export function CommercialSection() {
           earlyBird={earlyBird}
           featured
           sizes="(min-width: 768px) 50vw, 100vw"
+          onPreview={onPreviewProduct}
         />
       </div>
 
@@ -55,6 +60,7 @@ export function CommercialSection() {
               product={product}
               earlyBird={earlyBird}
               sizes="(min-width: 768px) 50vw, 100vw"
+              onPreview={onPreviewProduct}
             />
           ))}
         </div>
@@ -67,6 +73,7 @@ export function CommercialSection() {
             product={WORKFLOW_KIT}
             earlyBird={earlyBird}
             sizes="(min-width: 768px) 33vw, 100vw"
+            onPreview={onPreviewProduct}
           />
           {LEAD_MAGNETS.map((product) => (
             <ProductCard
@@ -74,6 +81,7 @@ export function CommercialSection() {
               product={product}
               earlyBird={earlyBird}
               sizes="(min-width: 768px) 33vw, 100vw"
+              onPreview={onPreviewProduct}
             />
           ))}
         </div>
