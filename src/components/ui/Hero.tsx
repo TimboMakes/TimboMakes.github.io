@@ -54,7 +54,8 @@ export function Hero({ email, mailto }: HeroProps) {
         I build web apps, 3D games, and Maker Tools using AI-accelerated workflows and 3D
         pipelines. My background is Graphic Design, IST and Business Administration, e-commerce,
         and Live Media. I do not write code by hand. I direct the product, UX, visual feel, and
-        systems so rough ideas and messy no-code setups turn into working demos fast.
+        systems so rough ideas and messy no-code setups turn into working demos fast. I also sell
+        the studio apps and workflow I build with on Polar.
       </p>
 
       <div className="hero-reveal flex flex-wrap items-center gap-2.5 mb-8">
@@ -71,10 +72,10 @@ export function Hero({ email, mailto }: HeroProps) {
           See featured builds
         </a>
         <a
-          href="./r3f-glb-studio/"
+          href="#commercial-tools"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-medium text-xs sm:text-sm transition-colors"
         >
-          Launch 3D Studio
+          Shop tools
         </a>
         <a
           href={GITHUB_PROFILE_URL}
