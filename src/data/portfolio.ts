@@ -201,6 +201,37 @@ export const FEATURED_BUILDS: ProjectItem[] = [
 
 export const TOOLS_AND_PACKS: ProjectItem[] = [
   {
+    id: 'workspace-studio',
+    monogram: 'WS',
+    monogramClassName:
+      'from-sky-500/25 to-blue-500/25 border-sky-400/40 text-sky-200',
+    title: 'Workspace Studio',
+    description:
+      'Local Antigravity MCP App plugin for organizing project folders with drag-and-drop Move Plans, running workspace hygiene audits, syncing Obsidian DevVault canvases, and editing reusable workflow cards without rebuilding.',
+    categories: ['tools'],
+    badges: [
+      {
+        label: 'MCP App Plugin',
+        className: 'bg-sky-500/15 text-sky-300 border-sky-500/30 font-semibold',
+      },
+    ],
+    imageSrc: './assets/media-kit/workspace-studio-preview.png',
+    imageAlt: 'Workspace Studio Antigravity MCP App plugin folder organizer preview',
+    imageClassName: 'object-top',
+    imageBadge: 'Local MCP App',
+    imageBadgeClassName: 'text-sky-200',
+    tags: [
+      { label: 'MCP App', className: 'text-sky-200' },
+      { label: 'Move Plans', className: 'text-emerald-200' },
+      { label: 'Obsidian Sync', className: 'text-slate-200' },
+    ],
+    primaryLink: {
+      label: 'View on GitHub',
+      href: 'https://github.com/TimboMakes/workspace-studio',
+      external: true,
+    },
+  },
+  {
     id: 'r3f-glb-studio',
     monogram: '3D',
     monogramClassName:

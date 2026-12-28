@@ -18,13 +18,13 @@ describe('TimboMakes portfolio', () => {
     }
   });
 
-  it('renders 4 featured builds and 3 tools and packs with no duplicates', () => {
+  it('renders 4 featured builds and 4 tools and packs with no duplicates', () => {
     const { container } = render(<App />);
 
     const featuredCards = container.querySelectorAll('#featured-builds .project-card');
     const toolCards = container.querySelectorAll('#tools-and-packs .project-card');
     expect(featuredCards).toHaveLength(4);
-    expect(toolCards).toHaveLength(3);
+    expect(toolCards).toHaveLength(4);
   });
 
   it('filters cards accurately via the filter bar', async () => {
@@ -37,14 +37,14 @@ describe('TimboMakes portfolio', () => {
 
     await user.click(screen.getByRole('button', { name: 'Tools & Packs' }));
     expect(container.querySelectorAll('#featured-builds .project-card')).toHaveLength(0);
-    expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(3);
+    expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(4);
 
     await user.click(screen.getByRole('button', { name: '3D & Games' }));
     expect(container.querySelectorAll('#featured-builds .project-card')).toHaveLength(2);
     expect(container.querySelectorAll('#tools-and-packs .project-card')).toHaveLength(3);
 
     await user.click(screen.getByRole('button', { name: 'All' }));
-    expect(container.querySelectorAll('.project-card')).toHaveLength(7);
+    expect(container.querySelectorAll('.project-card')).toHaveLength(8);
   });
 
   it('hydrates obfuscated email links after mount', async () => {
