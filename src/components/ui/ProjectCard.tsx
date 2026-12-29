@@ -1,12 +1,23 @@
 import type { ProjectItem } from '../../types/portfolio';
+import type { LightboxImage } from './ImageLightboxModal';
 
 interface ProjectCardProps {
   project: ProjectItem;
   variant: 'featured' | 'tool';
+  priority?: 'high' | 'eager' | 'lazy';
+  onPreviewImage: (image: LightboxImage) => void;
 }
 
-export function ProjectCard({ project, variant }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  variant,
+  priority = 'lazy',
+  onPreviewImage,
+}: ProjectCardProps) {
   const isFeatured = variant === 'featured';
+  const imgLoading = priority === 'lazy' ? 'lazy' : undefined;
+  const imgFetchPriority = priority === 'high' ? 'high' : undefined;
+  const fullSrc = project.imageSrc.replace(/\.webp$/, '.png');
 
   return (
     <article className="project-card glass-card rounded-2xl p-6 flex flex-col justify-between group">
@@ -33,28 +44,41 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
           </div>
         </div>
 
-        <a
-          href={project.primaryLink.href}
-          target={project.primaryLink.external ? '_blank' : undefined}
-          rel={project.primaryLink.external ? 'noopener noreferrer' : undefined}
-          className={`block relative ${
-            isFeatured ? 'h-44' : 'h-40'
-          } w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4`}
+        <button
+          type="button"
+          onClick={() =>
+            onPreviewImage({
+              src: project.imageSrc,
+              fullSrc,
+              alt: project.imageAlt,
+              title: project.title,
+              subtitle: project.imageBadge,
+            })
+          }
+          aria-label={`Enlarge ${project.title} preview`}
+          className="block relative aspect-video w-full rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 mb-4 cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
         >
           <img
             src={project.imageSrc}
             alt={project.imageAlt}
-            loading="lazy"
+            width={1280}
+            height={720}
+            loading={imgLoading}
+            fetchPriority={imgFetchPriority}
+            decoding="async"
             className={`w-full h-full object-cover ${
               project.imageClassName ?? 'object-center'
             } transition-transform duration-300 group-hover:scale-105`}
           />
+          <span className="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium text-slate-200 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+            Click to enlarge
+          </span>
           <span
-            className={`pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700/70 text-[10px] font-medium ${project.imageBadgeClassName}`}
+            className={`pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/90 border border-slate-700/70 text-[10px] font-medium ${project.imageBadgeClassName}`}
           >
             {project.imageBadge}
           </span>
-        </a>
+        </button>
 
         <h3 className={`${isFeatured ? 'text-xl' : 'text-lg'} font-bold text-white mb-2`}>
           {project.title}
@@ -80,7 +104,7 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
           href={project.primaryLink.href}
           target={project.primaryLink.external ? '_blank' : undefined}
           rel={project.primaryLink.external ? 'noopener noreferrer' : undefined}
-          className="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors"
+          className="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
         >
           {project.primaryLink.label}
         </a>
@@ -89,7 +113,7 @@ export function ProjectCard({ project, variant }: ProjectCardProps) {
             href={project.secondaryLink.href}
             target={project.secondaryLink.external ? '_blank' : undefined}
             rel={project.secondaryLink.external ? 'noopener noreferrer' : undefined}
-            className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors"
+            className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
           >
             {project.secondaryLink.label}
           </a>

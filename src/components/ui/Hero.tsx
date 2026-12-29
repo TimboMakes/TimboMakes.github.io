@@ -65,6 +65,12 @@ export function Hero({ email, mailto }: HeroProps) {
           {email ? `Email ${email}` : 'Email TimboMakes'}
         </a>
         <a
+          href="#starter-kits"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-semibold text-xs sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+        >
+          Starter Kits
+        </a>
+        <a
           href="#featured-builds"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-xs sm:text-sm transition-colors"
         >

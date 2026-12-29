@@ -58,4 +58,40 @@ export interface MediaKitItem {
   title: string;
   meta: string;
   src: string;
+  fullSrc?: string;
+  width?: number;
+  height?: number;
+}
+
+export type StoreProductCategory = 'bundle' | 'studio' | 'workflow' | 'free';
+
+export interface StorePromoInfo {
+  headline: string;
+  deadline: string;
+  singleCode: string;
+  singleDiscount: string;
+  bundleCode: string;
+  bundleDiscount: string;
+  platformNote: string;
+}
+
+export interface StoreProductItem {
+  id: string;
+  monogram: string;
+  monogramClassName: string;
+  title: string;
+  subtitle: string;
+  category: StoreProductCategory;
+  earlyBirdPrice: string;
+  regularPrice: string;
+  savingsBadge?: string;
+  badge?: string;
+  highlights: string[];
+  imageSrc?: string;
+  imageAlt?: string;
+  polarUrl: string;
+  gumroadUrl: string;
+  demoUrl?: string;
+  demoLabel?: string;
+  privateRepoNote?: string;
 }

@@ -6,7 +6,7 @@ interface ArchiveSectionProps {
 
 export function ArchiveSection({ onOpenMediaKit }: ArchiveSectionProps) {
   return (
-    <section id="early-experiments" className="scroll-mt-24">
+    <section id="early-experiments" className="deferred-section scroll-mt-24">
       <details className="archive-panel rounded-2xl border border-slate-800/90 bg-slate-950/55 overflow-hidden">
         <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer hover:bg-slate-900/60 transition-colors">
           <div className="flex items-center gap-3">
