@@ -58,30 +58,40 @@ export interface MediaKitItem {
   title: string;
   meta: string;
   src: string;
+  fullSrc?: string;
+  width?: number;
+  height?: number;
 }
 
-export type ProductTier = 'suite' | 'studio' | 'kit' | 'lead-magnet';
+export type StoreProductCategory = 'bundle' | 'studio' | 'workflow' | 'free';
 
-export interface ProductItem {
-  id: string;
-  tier: ProductTier;
-  title: string;
-  tagline: string;
-  description: string;
-  bullets?: string[];
-  note?: string;
-  earlyBirdPrice: number;
-  regularPrice: number;
-  coverBase: string;
-  coverAlt: string;
-  checkoutUrl: string;
-  secondaryLink?: ProjectLink;
+export interface StorePromoInfo {
+  headline: string;
+  deadline: string;
+  singleCode: string;
+  singleDiscount: string;
+  bundleCode: string;
+  bundleDiscount: string;
+  platformNote: string;
 }
 
-export interface PublicCodeSample {
+export interface StoreProductItem {
   id: string;
+  monogram: string;
+  monogramClassName: string;
   title: string;
-  summary: string;
-  liveUrl: string;
-  codeUrl: string;
+  subtitle: string;
+  category: StoreProductCategory;
+  earlyBirdPrice: string;
+  regularPrice: string;
+  savingsBadge?: string;
+  badge?: string;
+  highlights: string[];
+  imageSrc?: string;
+  imageAlt?: string;
+  polarUrl: string;
+  gumroadUrl: string;
+  demoUrl?: string;
+  demoLabel?: string;
+  privateRepoNote?: string;
 }

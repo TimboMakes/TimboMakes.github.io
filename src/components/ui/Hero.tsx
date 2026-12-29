@@ -54,8 +54,7 @@ export function Hero({ email, mailto }: HeroProps) {
         I build web apps, 3D games, and Maker Tools using AI-accelerated workflows and 3D
         pipelines. My background is Graphic Design, IST and Business Administration, e-commerce,
         and Live Media. I do not write code by hand. I direct the product, UX, visual feel, and
-        systems so rough ideas and messy no-code setups turn into working demos fast. I also sell
-        the studio apps and workflow I build with on Polar.
+        systems so rough ideas and messy no-code setups turn into working demos fast.
       </p>
 
       <div className="hero-reveal flex flex-wrap items-center gap-2.5 mb-8">
@@ -66,16 +65,22 @@ export function Hero({ email, mailto }: HeroProps) {
           {email ? `Email ${email}` : 'Email TimboMakes'}
         </a>
         <a
+          href="#starter-kits"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-semibold text-xs sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+        >
+          Starter Kits
+        </a>
+        <a
           href="#featured-builds"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-xs sm:text-sm transition-colors"
         >
           See featured builds
         </a>
         <a
-          href="#commercial-tools"
+          href="./r3f-glb-studio/"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-medium text-xs sm:text-sm transition-colors"
         >
-          Shop tools
+          Launch 3D Studio
         </a>
         <a
           href={GITHUB_PROFILE_URL}

@@ -1,35 +1,36 @@
-import { useState } from 'react';
-import { FEATURED_BUILDS, MEDIA_KIT_ITEMS, TOOLS_AND_PACKS } from './data/portfolio';
-import { ALL_PRODUCTS } from './data/products';
-import type { FilterCategory, MediaKitItem } from './types/portfolio';
+import { lazy, Suspense, useState } from 'react';
+import { FEATURED_BUILDS, TOOLS_AND_PACKS } from './data/portfolio';
+import type { FilterCategory } from './types/portfolio';
+import type { LightboxImage } from './components/ui/ImageLightboxModal';
 import { useObfuscatedEmail } from './hooks/useObfuscatedEmail';
 import { Navbar } from './components/ui/Navbar';
 import { Hero } from './components/ui/Hero';
 import { FilterBar } from './components/ui/FilterBar';
 import { ProjectCard } from './components/ui/ProjectCard';
-import { PublicCodeSection } from './components/ui/PublicCodeSection';
-import { CommercialSection } from './components/ui/CommercialSection';
+import { WorkWithMeSection } from './components/ui/WorkWithMeSection';
+import { FreebiesSection } from './components/ui/FreebiesSection';
+import { StoreSection } from './components/ui/StoreSection';
 import { ArchiveSection } from './components/ui/ArchiveSection';
-import { MediaKitModal } from './components/ui/MediaKitModal';
 import { Footer } from './components/ui/Footer';
 
-const PRODUCT_COVER_ITEMS: MediaKitItem[] = ALL_PRODUCTS.map((product) => ({
-  title: product.title,
-  meta: `${product.tagline} (1280x720 preview)`,
-  src: `${product.coverBase}-1280.webp`,
-}));
+const LazyMediaKitModal = lazy(() =>
+  import('./components/ui/MediaKitModal').then((module) => ({
+    default: module.MediaKitModal,
+  }))
+);
+
+const LazyImageLightboxModal = lazy(() =>
+  import('./components/ui/ImageLightboxModal').then((module) => ({
+    default: module.ImageLightboxModal,
+  }))
+);
 
 export function App() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
-  const [lightboxMode, setLightboxMode] = useState<'media-kit' | 'products' | null>(null);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [mediaKitOpen, setMediaKitOpen] = useState(false);
+  const [mediaKitIndex, setMediaKitIndex] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const { email, mailto } = useObfuscatedEmail();
-
-  const handlePreviewProduct = (productId: string) => {
-    const index = ALL_PRODUCTS.findIndex((p) => p.id === productId);
-    setLightboxIndex(index >= 0 ? index : 0);
-    setLightboxMode('products');
-  };
 
   const matchesFilter = (categories: string[]) =>
     activeFilter === 'all' || categories.includes(activeFilter);
@@ -43,6 +44,13 @@ export function App() {
 
   return (
     <>
+      <a
+        href="#projects"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-400 focus:text-slate-950 focus:font-bold focus:text-xs"
+      >
+        Skip to content
+      </a>
+
       <Navbar mailto={mailto} />
       <Hero email={email} mailto={mailto} />
 
@@ -65,59 +73,81 @@ export function App() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {visibleFeatured.map((project) => (
-                <ProjectCard key={project.id} project={project} variant="featured" />
+              {visibleFeatured.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  variant="featured"
+                  priority={index === 0 ? 'high' : index === 1 ? 'eager' : 'lazy'}
+                  onPreviewImage={setLightboxImage}
+                />
               ))}
             </div>
           </section>
         )}
 
-        <PublicCodeSection />
-
-        <CommercialSection onPreviewProduct={handlePreviewProduct} />
+        <WorkWithMeSection email={email} mailto={mailto} />
+        <FreebiesSection />
 
         {visibleTools.length > 0 && (
-          <section id="tools-and-packs" className="mb-16 scroll-mt-24">
+          <section id="tools-and-packs" className="deferred-section mb-16 scroll-mt-24">
             <div className="mb-6">
               <div className="flex items-center gap-2.5 mb-1.5">
                 <span className="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950">
                   TOOLS
                 </span>
-                <h2 className="text-2xl font-bold text-white">3D packs &amp; pipelines</h2>
+                <h2 className="text-2xl font-bold text-white">Tools, packs &amp; workflows</h2>
               </div>
               <p className="text-slate-400 text-sm">
-                Compressed prop packs and the headless Blender pipeline behind my builds, viewable
-                in the live 3D inspector.
+                The 3D viewer plugin, compressed prop packs, and automated pipelines that power my
+                builds and live starter kits.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {visibleTools.map((project) => (
-                <ProjectCard key={project.id} project={project} variant="tool" />
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  variant="tool"
+                  onPreviewImage={setLightboxImage}
+                />
               ))}
             </div>
           </section>
         )}
 
+        <StoreSection onPreviewImage={setLightboxImage} />
+
         <ArchiveSection
           onOpenMediaKit={() => {
-            setLightboxIndex(0);
-            setLightboxMode('media-kit');
+            setMediaKitIndex(0);
+            setMediaKitOpen(true);
           }}
         />
       </main>
 
       <Footer email={email} mailto={mailto} />
 
-      <MediaKitModal
-        isOpen={lightboxMode !== null}
-        activeIndex={lightboxIndex}
-        items={lightboxMode === 'products' ? PRODUCT_COVER_ITEMS : MEDIA_KIT_ITEMS}
-        actionLabel={lightboxMode === 'products' ? 'Open Full Cover' : 'Open Full PNG'}
-        closeLabel={lightboxMode === 'products' ? 'Close cover preview' : 'Close media kit viewer'}
-        onClose={() => setLightboxMode(null)}
-        onChangeIndex={setLightboxIndex}
-      />
+      {mediaKitOpen && (
+        <Suspense fallback={null}>
+          <LazyMediaKitModal
+            isOpen={mediaKitOpen}
+            activeIndex={mediaKitIndex}
+            onClose={() => setMediaKitOpen(false)}
+            onChangeIndex={setMediaKitIndex}
+          />
+        </Suspense>
+      )}
+
+      {lightboxImage && (
+        <Suspense fallback={null}>
+          <LazyImageLightboxModal
+            image={lightboxImage}
+            onClose={() => setLightboxImage(null)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
