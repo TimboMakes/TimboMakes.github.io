@@ -23,7 +23,7 @@ export function Navbar({ mailto }: NavbarProps) {
           </span>
         </a>
 
-        <div className="flex items-center gap-3 sm:gap-4 text-sm font-medium overflow-x-auto">
+        <div className="no-scrollbar flex items-center gap-3 sm:gap-4 text-sm font-medium overflow-x-auto">
           <a
             href="#featured-builds"
             className="text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 rounded"
